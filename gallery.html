@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Photo Gallery</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+      background:
+        linear-gradient(
+          135deg,
+          #0f172a,
+          #111827,
+          #1e293b
+        );
+
+      min-height:100vh;
+
+      padding:20px;
+
+      color:white;
+
+      text-align:center;
+
+    }
+
+    h1{
+
+      margin-bottom:30px;
+
+      font-size:35px;
+
+    }
+
+    .gallery{
+
+      display:grid;
+
+      grid-template-columns:
+        repeat(auto-fit,minmax(280px,1fr));
+
+      gap:20px;
+
+      max-width:1200px;
+
+      margin:auto;
+
+    }
+
+    .gallery img{
+
+      width:100%;
+
+      border-radius:20px;
+
+      box-shadow:
+        0 10px 25px rgba(0,0,0,0.4);
+
+      transition:0.3s;
+
+    }
+
+    .gallery img:hover{
+
+      transform:
+        scale(1.03);
+
+    }
+
+    .loading{
+
+      margin-top:40px;
+
+      font-size:18px;
+
+      color:#38bdf8;
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<h1>📸 My Photo Gallery</h1>
+
+<div
+  class="loading"
+  id="loading"
+>
+  Loading Images... ⏳
+</div>
+
+<div
+  class="gallery"
+  id="gallery"
+></div>
+
+<!-- 🔥 Firebase -->
+
+<script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+  getFirestore,
+
+  doc,
+
+  getDoc
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 🔥 Firebase Config
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyAkV8qYvvMmLFpP9TAXirn3WSVL7-aDBuc",
+
+  authDomain:"smart-qr-generator-190e3.firebaseapp.com",
+
+  projectId: "smart-qr-generator-190e3",
+
+  storageBucket: "smart-qr-generator-190e3.firebasestorage.app",
+
+  messagingSenderId: "1063282496929",
+
+  appId:  "G-5Z165MTLE4"
+
+};
+
+// 🚀 Initialize Firebase
+
+const app =
+  initializeApp(firebaseConfig);
+
+const db =
+  getFirestore(app);
+
+// 🆔 Get Gallery ID
+
+const params =
+  new URLSearchParams(window.location.search);
+
+const id =
+  params.get("id");
+
+// 📄 Fetch Gallery
+
+const docRef =
+  doc(db,"galleries",id);
+
+const docSnap =
+  await getDoc(docRef);
+
+const gallery =
+  document.getElementById("gallery");
+
+const loading =
+  document.getElementById("loading");
+
+if(docSnap.exists()){
+
+  const data =
+    docSnap.data();
+
+  loading.style.display =
+    "none";
+
+  data.images.forEach(image => {
+
+    const img =
+      document.createElement("img");
+
+    img.src =
+      image;
+
+    gallery.appendChild(img);
+
+  });
+
+}
+
+else{
+
+  loading.innerHTML =
+    "❌ Gallery Not Found";
+
+}
+
+</script>
+
+</body>
+</html>

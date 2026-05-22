@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Smart QR Generator</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+  <h1>📱 Smart QR Generator</h1>
+
+  <p class="subtitle">
+    Generate QR For Links & Multiple Images
+  </p>
+
+  <!-- 🔗 Link Input -->
+
+  <input
+    type="text"
+    id="linkInput"
+    placeholder="Enter link here"
+  >
+
+  <!-- 🖼 Multiple Image Upload -->
+
+  <input
+    type="file"
+    id="fileInput"
+    accept="image/*"
+    multiple
+  >
+
+  <!-- 🚀 Generate Button -->
+
+  <button onclick="uploadImage()">
+    Generate QR Code
+  </button>
+
+  <!-- 📢 Status -->
+
+  <div
+    class="status"
+    id="status"
+  ></div>
+
+  <!-- 🖼 Preview -->
+
+  <img id="preview">
+
+  <!-- 📱 QR Image -->
+
+  <img id="qrImage">
+
+  <!-- ⬇ Download -->
+
+  <button
+    class="download-btn"
+    id="downloadBtn"
+    onclick="downloadQR()"
+    style="display:none;"
+  >
+    Download QR
+  </button>
+
+  <footer>
+    © 2026 Deepak Singh
+  </footer>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+  getFirestore,
+
+  collection,
+
+  addDoc,
+
+  getDocs
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 🔥 Firebase Config
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyAkV8qYvvMmLFpP9TAXirn3WSVL7-aDBuc",
+
+  authDomain:"smart-qr-generator-190e3.firebaseapp.com",
+
+  projectId: "smart-qr-generator-190e3",
+
+  storageBucket: "smart-qr-generator-190e3.firebasestorage.app",
+
+  messagingSenderId: "1063282496929",
+
+  appId:  "G-5Z165MTLE4"
+
+};
+
+// 🔥 Initialize Firebase
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🌍 Global Access
+window.db = db;
+
+window.collection = collection;
+
+window.addDoc = addDoc;
+
+window.getDocs = getDocs;
+
+window.doc = doc;
+
+window.getDoc = getDoc;
+window.doc = doc;
+console.log("Firebase Connected 🚀");
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
